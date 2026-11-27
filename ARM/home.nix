@@ -51,14 +51,15 @@
     pkgs.ripgrep
     pkgs.fd
     pkgs.universal-ctags
-    pkgsUnstable.webcord
-    pkgsUnstable.feishin
+    # pkgsUnstable.webcord
+    # pkgsUnstable.feishin
     pkgs.figma-linux
     pkgs.lsof
     pkgs.feh
     pkgs.opensrc
     pkgs.jq
     pkgs.hister
+    pkgs.matui
   ];
 
   # Syncthing

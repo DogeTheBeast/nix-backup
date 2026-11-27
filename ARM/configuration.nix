@@ -59,7 +59,7 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  networking.hostName = "dogeOnArm"; # Define your hostname.
+  networking.hostName = "Dialga"; # Define your hostname.
 
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
@@ -129,6 +129,7 @@
     sysstat
     kitty
     libinput
+    element-desktop
   ];
 
   fonts.packages = with pkgs; [
@@ -216,6 +217,24 @@
     enable = true;
     enableZshIntegration = true;
     nix-direnv.enable = true;
+  };
+
+  # Ntfy
+  systemd.user.services.ntfy-listener = {
+    description = "Matrix ntfy listener";
+
+    wantedBy = [ "default.target" ];
+
+    path = [
+      pkgs.libnotify
+      pkgs.ntfy-sh
+    ];
+
+    serviceConfig = {
+      ExecStart = "${pkgs.ntfy-sh}/bin/ntfy subscribe https://ntfy.dogethebeast.xyz/upgxV21wbsLPEK 'notify-send \"Matrix\" \"You have a new message!\"'";
+      Restart = "always";
+      RestartSec = 5;
+    };
   };
 
   # Some programs need SUID wrappers, can be configured further or are

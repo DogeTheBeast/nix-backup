@@ -22,6 +22,7 @@
       url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    matui.url = "github:pkulak/matui";
     pi.url = "github:lukasl-dev/pi.nix";
   };
   outputs =
@@ -34,6 +35,7 @@
       stylix,
       nixvim,
       nur,
+      matui,
       pi,
     }:
     let
@@ -50,6 +52,7 @@
             nixpkgs.overlays = [
               (final: prev: {
                 avd-fw = pkgsUnstable.avd-fw;
+                matui = matui.packages.${prev.stdenv.hostPlatform.system}.matui;
               })
             ];
           }

@@ -44,7 +44,11 @@
     ];
 
     defaultProvider = "opencode-go";
-    defaultModel = "deepseek-v4-flash";
+    defaultModel = "deepseek-v4.1-flash";
+    subagents = {
+      defaultModel = "deepseek-v4.1-flash";
+      defaultProvider = "opencode-go";
+    };
   };
 
   home.file.".pi/agent/AGENTS.md".text = ''
@@ -74,6 +78,15 @@
 
       bash = {
         "*" = "ask";
+        "cat *" = "allow";
+        "sed *" = "allow";
+        "head *" = "allow";
+        "tail *" = "allow";
+        "grep *" = "allow";
+        "find *" = "allow";
+        "ls *" = "allow";
+        "sort *" = "allow";
+        "wc *" = "allow";
         "rm -rf *" = "deny";
         "sudo *" = "ask";
       };

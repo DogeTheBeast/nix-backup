@@ -169,41 +169,41 @@ in
     enable = true;
     settings = lib.mkForce {
       # Background
-      color = "0e1419";
+      color = c "base00";
 
       # Indicator
       indicator-radius = 100;
       indicator-thickness = 14;
 
       # Normal
-      ring-color = "36a3d9";
-      inside-color = "0b1014";
-      line-color = "0e1419";
-      text-color = "e5e1cf";
+      ring-color = c "base08";
+      inside-color = c "base01";
+      line-color = c "base02";
+      text-color = c "base05";
 
       # Cleared
-      ring-clear-color = "95e5cb";
-      inside-clear-color = "0b1014";
-      line-clear-color = "0e1419";
-      text-clear-color = "e5e1cf";
+      ring-clear-color = c "base0C";
+      inside-clear-color = c "base01";
+      line-clear-color = c "base02";
+      text-clear-color = c "base05";
 
       # Caps Lock
-      ring-caps-lock-color = "e6c446";
-      inside-caps-lock-color = "0b1014";
-      line-caps-lock-color = "0e1419";
-      text-caps-lock-color = "e5e1cf";
+      ring-caps-lock-color = c "base0A";
+      inside-caps-lock-color = c "base01";
+      line-caps-lock-color = c "base02";
+      text-caps-lock-color = c "base05";
 
       # Verifying
-      ring-ver-color = "b8cc52";
-      inside-ver-color = "0b1014";
-      line-ver-color = "0e1419";
-      text-ver-color = "e5e1cf";
+      ring-ver-color = c "base0B";
+      inside-ver-color = c "base01";
+      line-ver-color = c "base02";
+      text-ver-color = c "base05";
 
       # Wrong password
-      ring-wrong-color = "ff3333";
-      inside-wrong-color = "0b1014";
-      line-wrong-color = "0e1419";
-      text-wrong-color = "e5e1cf";
+      ring-wrong-color = c "base08";
+      inside-wrong-color = c "base01";
+      line-wrong-color = c "base02";
+      text-wrong-color = c "base05";
 
       # Feedback
       show-failed-attempts = true;
