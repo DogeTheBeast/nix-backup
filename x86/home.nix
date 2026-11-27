@@ -22,6 +22,7 @@
     ../shared/ollama.nix
     ../shared/pi.nix
     ../shared/rofi.nix
+    ../shared/ssh.nix
     ../shared/stylix.nix
     ../shared/sway.nix
     ../shared/thunderbird.nix
@@ -57,6 +58,7 @@
     pkgs.prettier
     pkgs.nodejs
     pkgs.jq
+    pkgs.cloudflared
 
     # dogeOnNix specifics
     # pkgs.kdePackages.kdeconnect-kde

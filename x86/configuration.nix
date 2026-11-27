@@ -392,6 +392,7 @@ in
       "cbfd9bb9-b165-4e18-ab46-33f5b53f83b1" = {
         ingress = {
           "git.dogethebeast.xyz" = "http://localhost:80";
+          "ssh.dogethebeast.xyz" = "ssh://localhost:22";
           "dogethebeast.xyz" = "http://localhost:80";
           "ntfy.dogethebeast.xyz" = "http://localhost:80";
           "matrix.dogethebeast.xyz" = "http://localhost:80";
@@ -420,6 +421,7 @@ in
         SSH_DOMAIN = "git.dogethebeast.xyz";
         SSH_PORT = head config.services.openssh.ports;
         START_SSH_SERVER = false;
+        SSH_USER = "forgejo";
       };
     };
   };
