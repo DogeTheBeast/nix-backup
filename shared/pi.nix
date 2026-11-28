@@ -85,6 +85,7 @@
         "grep *" = "allow";
         "find *" = "allow";
         "ls *" = "allow";
+        "echo *" = "allow";
         "sort *" = "allow";
         "wc *" = "allow";
         "rm -rf *" = "deny";

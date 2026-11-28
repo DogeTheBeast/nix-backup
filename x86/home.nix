@@ -4,6 +4,7 @@
   pkgs,
   pkgsUnstable,
   nur,
+  matui,
   ...
 }:
 
@@ -59,6 +60,8 @@
     pkgs.nodejs
     pkgs.jq
     pkgs.cloudflared
+    pkgs.matui
+    pkgs.element-desktop
 
     # dogeOnNix specifics
     # pkgs.kdePackages.kdeconnect-kde
