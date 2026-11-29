@@ -23,6 +23,7 @@
     ../shared/pi.nix
     ../shared/rofi.nix
     ../shared/obs.nix
+    ../shared/ssh.nix
     ../shared/stylix.nix
     ../shared/sway.nix
     ../shared/thunderbird.nix
@@ -52,7 +53,7 @@
     pkgs.fd
     pkgs.universal-ctags
     # pkgsUnstable.webcord
-    # pkgsUnstable.feishin
+    pkgs.feishin
     pkgs.figma-linux
     pkgs.lsof
     pkgs.feh
