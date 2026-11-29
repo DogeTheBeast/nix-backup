@@ -44,7 +44,7 @@
       pkgsUnstable = import nixpkgs-unstable { inherit system; };
     in
     {
-      nixosConfigurations.Dialga = nixpkgs.lib.nixosSystem {
+      nixosConfigurations.dialga = nixpkgs.lib.nixosSystem {
         inherit system;
         modules = [
           ./configuration.nix
