@@ -63,7 +63,7 @@
     pkgs.matui
     pkgs.element-desktop
 
-    # dogeOnNix specifics
+    # giratina specifics
     # pkgs.kdePackages.kdeconnect-kde
     pkgs.prismlauncher
     pkgsUnstable.lightcraft

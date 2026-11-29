@@ -95,7 +95,7 @@ in
   boot.kernelPackages = pkgs.linuxPackages;
   # boot.kernelPackages = pkgs.linuxKernel.packages.linux_7_1;
 
-  networking.hostName = "dogeOnNix"; # Define your hostname.
+  networking.hostName = "giratina"; # Define your hostname.
 
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;

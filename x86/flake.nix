@@ -1,5 +1,5 @@
 {
-  description = "dogeOnNix config";
+  description = "giratina config";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
@@ -49,7 +49,7 @@
       pkgsUnstable = import nixpkgs-unstable { inherit system; };
     in
     {
-      nixosConfigurations.dogeOnNix = nixpkgs.lib.nixosSystem {
+      nixosConfigurations.giratina = nixpkgs.lib.nixosSystem {
         specialArgs = {
           inherit pkgsUnstable;
         };
