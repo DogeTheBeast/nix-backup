@@ -8,5 +8,6 @@
   stylix.targets.rofi.enable = false;
   stylix.targets.librewolf.enable = false;
   stylix.targets.anki.enable = false;
+  stylix.targets.dunst.enable = false;
   stylix.targets.librewolf.profileNames = [ "dogeLibreWolf" ];
 }

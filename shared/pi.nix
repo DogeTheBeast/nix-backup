@@ -40,6 +40,7 @@
       "https://github.com/ayghri/i-have-adhd"
       "npm:@upstash/context7-pi"
       "npm:pi-mcp-adapter"
+      "npm:@raidou/pi-notify"
       "https://github.com/DogeTheBeast/pi-Jev-browser.git"
     ];
 
@@ -48,6 +49,15 @@
     subagents = {
       defaultModel = "deepseek-v4.1-flash";
       defaultProvider = "opencode-go";
+    };
+
+    # Notification
+    piNotify = {
+      enabled = true;
+      desktop = true;
+      osc9 = false;
+      osc777 = false;
+      finished = true;
     };
   };
 
@@ -95,6 +105,26 @@
       external_directory = "ask";
     };
   };
+  # 	{
+  #   "piNotify": {
+  #     "enabled": true, // master on/off switch (default: true)
+  #     "notifyTools": [], // tools that trigger "Tool call" notifications (default: empty, i.e. no tool notifications)
+  #     "notifySymbol": "🔔", // symbol appended to tmux window title (empty string to disable)
+  #     "desktop": true, // send native desktop notifications via node-notifier / Windows toast (default: true)
+  #     "osc777": true, // emit terminal OSC 777 notifications, title + body (default: true)
+  #     "osc9": true, // emit terminal OSC 9 notifications, body only (default: true)
+  #     "dashboardTmuxKey": "alt+d", // tmux jump key offered by default for the dashboard window (triggered directly; enable dashboardTmuxKeyNeedsPrefix for prefix + key)
+  #     "dashboardTmuxKeyNeedsPrefix": false, // require the tmux prefix before the dashboard key (default: false, i.e. no prefix needed)
+  #     "finished": true, // enable/disable "Idle" notification
+  #     "events": {
+  #       "my:custom:event": "Custom event triggered", // custom event channel -> notification message
+  #       "other:event": false, // set to false to disable a specific event
+  #     },
+  #     "finishedThrottleSecs": 0, // 0 = always notify; >0 = skip finished toasts for runs shorter than N seconds
+  #     "onlyNotifyWhenUnfocused": true, // only notify when user has been inactive
+  #     "unfocusedActivityThresholdSecs": 30, // seconds of inactivity before considering user "unfocused"
+  #   },
+  # }
 
   # MCP
   # home.file.".pi/agent/mcp.json".text = builtins.toJSON {

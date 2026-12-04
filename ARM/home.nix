@@ -52,7 +52,6 @@
     pkgs.ripgrep
     pkgs.fd
     pkgs.universal-ctags
-    # pkgsUnstable.webcord
     pkgs.feishin
     pkgs.figma-linux
     pkgs.lsof
@@ -61,6 +60,7 @@
     pkgs.jq
     pkgs.hister
     pkgs.matui
+    pkgs.libnotify
   ];
 
   # Syncthing

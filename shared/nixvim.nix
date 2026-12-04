@@ -164,6 +164,7 @@ in
               stop_after_first = true;
             };
             javascriptreact = [ "prettierd" ];
+            json = [ "prettierd" ];
             rust = [ "rustfmt" ];
             nix = [ "nixfmt" ];
             tex = [ "latexindent" ];

@@ -140,6 +140,10 @@ in
             ''exec sh -c 'grim -g \"$(slurp)\" - | tee ~/Pictures/screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png | wl-copy' '';
           "XF86MonBrightnessUp" = "exec --no-startup-id brightnessctl set +5% && pkill -RTMIN+10 i3blocks";
           "XF86MonBrightnessDown" = "exec --no-startup-id brightnessctl set 5%- && pkill -RTMIN+10 i3blocks";
+          "Shift+XF86MonBrightnessUp" =
+            "exec --no-startup-id brightnessctl set +1% && pkill -RTMIN+10 i3blocks";
+          "Shift+XF86MonBrightnessDown" =
+            "exec --no-startup-id brightnessctl set 1%- && pkill -RTMIN+10 i3blocks";
           "XF86LaunchA" =
             "exec --no-startup-id brightnessctl --device=kbd_backlight set 5%- && pkill -RTMIN+12 i3blocks";
           "XF86Search" =

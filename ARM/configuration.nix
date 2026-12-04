@@ -220,22 +220,22 @@
   };
 
   # Ntfy
-  systemd.user.services.ntfy-listener = {
-    description = "Matrix ntfy listener";
-
-    wantedBy = [ "default.target" ];
-
-    path = [
-      pkgs.libnotify
-      pkgs.ntfy-sh
-    ];
-
-    serviceConfig = {
-      ExecStart = "${pkgs.ntfy-sh}/bin/ntfy subscribe https://ntfy.dogethebeast.xyz/upgxV21wbsLPEK 'notify-send \"Matrix\" \"You have a new message!\"'";
-      Restart = "always";
-      RestartSec = 5;
-    };
-  };
+  # systemd.user.services.ntfy-listener = {
+  #   description = "Matrix ntfy listener";
+  #
+  #   wantedBy = [ "default.target" ];
+  #
+  #   path = [
+  #     pkgs.libnotify
+  #     pkgs.ntfy-sh
+  #   ];
+  #
+  #   serviceConfig = {
+  #     ExecStart = "${pkgs.ntfy-sh}/bin/ntfy subscribe https://ntfy.dogethebeast.xyz/upgxV21wbsLPEK 'notify-send \"Matrix\" \"You have a new message!\"'";
+  #     Restart = "always";
+  #     RestartSec = 5;
+  #   };
+  # };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
