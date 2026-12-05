@@ -14,8 +14,8 @@ in
     enable = true;
     settings = {
       global = {
-        width = "(100, 400)";
-        height = "(50,300)";
+        width = "400";
+        height = "300";
         offset = "(80,80)";
         origin = "top-right";
         gap_size = "8";
