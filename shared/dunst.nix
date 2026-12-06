@@ -27,6 +27,7 @@ in
         mouse_left_click = "close_current";
         mouse_right_click = "do_action";
         mouse_middle_click = "close_all";
+        sort = "update";
       };
     };
   };
