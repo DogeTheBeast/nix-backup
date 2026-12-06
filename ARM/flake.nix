@@ -22,7 +22,7 @@
       url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    matui.url = "github:pkulak/matui";
+    matui.url = "path:/home/doge/packages/matui";
     pi.url = "github:lukasl-dev/pi.nix";
   };
   outputs =
@@ -52,7 +52,6 @@
             nixpkgs.overlays = [
               (final: prev: {
                 avd-fw = pkgsUnstable.avd-fw;
-                matui = matui.packages.${prev.stdenv.hostPlatform.system}.matui;
               })
             ];
           }
@@ -64,6 +63,7 @@
             home-manager.users.doge.imports = [
               ./home.nix
               nixvim.homeModules.nixvim
+              matui.homeModules.default
               pi.homeModules.default
             ];
             home-manager.useGlobalPkgs = true;

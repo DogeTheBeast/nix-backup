@@ -19,6 +19,7 @@
     ../shared/keepassxc.nix
     ../shared/kitty.nix
     ../shared/librewolf.nix
+    ../shared/matui.nix
     ../shared/nixvim.nix
     ../shared/pi.nix
     ../shared/rofi.nix
@@ -59,7 +60,6 @@
     pkgs.opensrc
     pkgs.jq
     pkgs.hister
-    pkgs.matui
     pkgs.libnotify
   ];
 

@@ -63,7 +63,7 @@
 
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
-  networking.networkmanager.insertNameservers = [ "8.8.8.8" ];
+  networking.networkmanager.appendNameservers = [ "8.8.8.8" ];
 
   # Set your time zone.
   time.timeZone = "America/Vancouver";
