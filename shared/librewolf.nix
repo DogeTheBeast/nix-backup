@@ -136,7 +136,6 @@ in
           darkreader
           block-website
           tridactyl
-          # new-tab-override
           stylus
           sidebery
         ];

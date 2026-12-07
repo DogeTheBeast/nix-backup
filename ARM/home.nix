@@ -59,7 +59,7 @@
     pkgs.feh
     pkgs.opensrc
     pkgs.jq
-    pkgs.hister
+    # pkgs.hister
     pkgs.libnotify
   ];
 

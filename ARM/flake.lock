@@ -355,14 +355,17 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796532907,
-        "narHash": "sha256-XbvxID2eCAg44bhS7ph7ym+CWEY1tpDXUVqsUMq8GdE=",
-        "path": "/home/doge/packages/matui",
-        "type": "path"
+        "lastModified": 1796645165,
+        "narHash": "sha256-iLulRoljs9ZQfQJUKeEVyd48w1S3HqwKyQZdsKKoieY=",
+        "owner": "DogeTheBeast",
+        "repo": "matui",
+        "rev": "0253c71982abaec95fd34be300c27a757280ccd9",
+        "type": "github"
       },
       "original": {
-        "path": "/home/doge/packages/matui",
-        "type": "path"
+        "owner": "DogeTheBeast",
+        "repo": "matui",
+        "type": "github"
       }
     },
     "nixpkgs": {
