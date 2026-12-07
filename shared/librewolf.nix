@@ -32,9 +32,6 @@ in
 {
   programs.librewolf = {
     enable = true;
-    # NOTE: `extraPrefs` is *appended* to the generated mozilla.cfg.
-    # `extraPrefsFiles` would *replace* librewolf's own settings/librewolf.cfg
-    # (i.e. silently drop every LibreWolf hardening pref).
     package =
       (pkgs.librewolf.override {
         extraPrefs = builtins.readFile "${fxAutoconfig}/program/config.js";
@@ -139,7 +136,7 @@ in
           darkreader
           block-website
           tridactyl
-          new-tab-override
+          # new-tab-override
           stylus
           sidebery
         ];

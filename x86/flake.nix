@@ -23,7 +23,7 @@
       url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    matui.url = "path:/home/doge/packages/matui";
+    matui.url = "github:DogeTheBeast/matui";
     # omni-search = {
     #   url = "path:/home/doge/packages/omnisearch";
     #   inputs.nixpkgs.follows = "nixpkgs";
