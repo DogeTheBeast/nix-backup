@@ -23,7 +23,7 @@
       url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    matui.url = "github:pkulak/matui";
+    matui.url = "path:/home/doge/packages/matui";
     # omni-search = {
     #   url = "path:/home/doge/packages/omnisearch";
     #   inputs.nixpkgs.follows = "nixpkgs";
@@ -56,13 +56,13 @@
         inherit system;
         modules = [
           ./configuration.nix
-          {
-            nixpkgs.overlays = [
-              (final: prev: {
-                matui = matui.packages.${prev.stdenv.hostPlatform.system}.matui;
-              })
-            ];
-          }
+          # {
+          #   nixpkgs.overlays = [
+          #     (final: prev: {
+          #       matui = matui.packages.${prev.stdenv.hostPlatform.system}.matui;
+          #     })
+          #   ];
+          # }
           stylix.nixosModules.stylix
           nur.modules.nixos.default
           sops-nix.nixosModules.sops
@@ -71,6 +71,7 @@
           {
             home-manager.users.doge.imports = [
               nixvim.homeModules.nixvim
+              matui.homeModules.default
               ./home.nix
             ];
             home-manager.useGlobalPkgs = true;

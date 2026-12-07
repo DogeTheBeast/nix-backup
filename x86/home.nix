@@ -19,6 +19,7 @@
     ../shared/keepassxc.nix
     ../shared/kitty.nix
     ../shared/librewolf.nix
+    ../shared/matui.nix
     ../shared/nixvim.nix
     ../shared/ollama.nix
     ../shared/pi.nix
@@ -60,7 +61,6 @@
     pkgs.nodejs
     pkgs.jq
     pkgs.cloudflared
-    pkgs.matui
     pkgs.element-desktop
 
     # giratina specifics
