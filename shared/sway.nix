@@ -8,6 +8,163 @@
 let
   colors = config.lib.stylix.colors;
   c = name: "#${colors.${name}}";
+  papirusIcons = "${pkgs.papirus-icon-theme}/share/icons/Papirus/48x48/status";
+  volumeIcon = level: "${papirusIcons}/notification-audio-volume-${level}.svg";
+  brightnessIcon = level: "${papirusIcons}/notification-display-brightness-${level}.svg";
+  keyboardIcon = "${papirusIcons}/notification-keyboard-brightness.svg";
+  notifyLevel = pkgs.writeShellApplication {
+    name = "notify-level";
+    runtimeInputs = [ pkgs.libnotify ];
+    text = ''
+      type="''${1:-volume}"
+      value="''${2:-0}"
+      state="''${3:-}"
+
+      case "$type" in
+        volume)
+          title="Volume"
+          if [ "$state" = "muted" ]; then
+            icon="${volumeIcon "muted"}"
+          elif [ "$value" -lt 34 ]; then
+            icon="${volumeIcon "low"}"
+          elif [ "$value" -lt 67 ]; then
+            icon="${volumeIcon "medium"}"
+          else
+            icon="${volumeIcon "high"}"
+          fi
+          ;;
+        brightness)
+          title="Brightness"
+          if [ "$value" -le 0 ]; then
+            icon="${brightnessIcon "off"}"
+          elif [ "$value" -lt 34 ]; then
+            icon="${brightnessIcon "low"}"
+          elif [ "$value" -lt 67 ]; then
+            icon="${brightnessIcon "medium"}"
+          elif [ "$value" -lt 100 ]; then
+            icon="${brightnessIcon "high"}"
+          else
+            icon="${brightnessIcon "full"}"
+          fi
+          ;;
+        keyboard)
+          title="Keyboard backlight"
+          icon="${keyboardIcon}"
+          ;;
+        *)
+          echo "unknown notification type: $type" >&2
+          exit 2
+          ;;
+      esac
+
+      if [ "$state" = "muted" ]; then
+        body="Muted ($value%)"
+      else
+        body="$value%"
+      fi
+
+      exec dunstify \
+        --appname="system" \
+        --expire-time=1500 \
+        --stack-tag="$type" \
+        --icon="$icon" \
+        --hint="int:value:$value" \
+        "$title" "$body"
+    '';
+  };
+
+  # All volume handling lives here: keyboard shells out to one command,
+  # no multi-line pipelines inside the sway config.
+  volumeControl = pkgs.writeShellApplication {
+    name = "volume-control";
+    runtimeInputs = [
+      pkgs.pulseaudio
+      pkgs.gnugrep
+      pkgs.procps
+    ];
+    text = ''
+      step="''${2:-5}"
+
+      case "''${1:-}" in
+        up)
+          pactl set-sink-mute @DEFAULT_SINK@ 0
+          pactl set-sink-volume @DEFAULT_SINK@ "+''${step}%"
+          ;;
+        down)
+          pactl set-sink-mute @DEFAULT_SINK@ 0
+          pactl set-sink-volume @DEFAULT_SINK@ "-''${step}%"
+          ;;
+        mute)
+          pactl set-sink-mute @DEFAULT_SINK@ toggle
+          ;;
+        *)
+          echo "usage: volume-control {up|down|mute} [step]" >&2
+          exit 2
+          ;;
+      esac
+
+      volume=$(pactl get-sink-volume @DEFAULT_SINK@ | grep -o -m1 '[0-9]\+%' | tail-1 | tr -d '%')
+
+      if pactl get-sink-mute @DEFAULT_SINK@ | grep -q yes; then
+        ${notifyLevel}/bin/notify-level volume "$volume" muted
+      else
+        ${notifyLevel}/bin/notify-level volume "$volume"
+      fi
+
+      # refresh the i3blocks volume block (signal 11 in shared/i3blocks.nix)
+      pkill -RTMIN+11 i3blocks 2>/dev/null || true
+    '';
+  };
+
+  # Backlight control: `backlight-control <display|keyboard> <up|down> [step]`
+  backlightControl = pkgs.writeShellApplication {
+    name = "backlight-control";
+    runtimeInputs = with pkgs; [
+      brightnessctl
+      coreutils
+      gnused
+      procps
+    ];
+    text = ''
+      target="''${1:-}"
+      direction="''${2:-}"
+      step="''${3:-5}"
+
+      case "$target" in
+        display)
+          device_args=()
+          notify_type=brightness
+          signal=10
+          ;;
+        keyboard)
+          device_args=(--device=kbd_backlight)
+          notify_type=keyboard
+          signal=12
+          ;;
+        *)
+          echo "usage: $0 <display|keyboard> <up|down> [step]" >&2
+          exit 2
+          ;;
+      esac
+
+      case "$direction" in
+        up) delta="+''${step}%" ;;
+        down) delta="''${step}%-" ;;
+        *)
+          echo "usage: $0 <display|keyboard> <up|down> [step]" >&2
+          exit 2
+          ;;
+      esac
+
+      brightnessctl "''${device_args[@]}" set "$delta"
+
+      percent=$(brightnessctl -m "''${device_args[@]}" info | cut -d, -f4 | tr -d '%')
+      ${notifyLevel}/bin/notify-level "$notify_type" "$percent"
+
+      # refresh the i3blocks backlight blocks (10 = display, 12 = keyboard)
+      pkill -RTMIN+"$signal" i3blocks 2>/dev/null || true
+    '';
+  };
 in
 {
   wayland.windowManager.sway = {
@@ -73,9 +230,9 @@ in
           "${modifier}+Shift+m" = "move container to workspace Mail";
           "${modifier}+Shift+r" = "exec swaymsg reload";
           "${modifier}+r" = "mode resize";
-          "XF86AudioMute" = "exec pactl set-sink-mute 0 toggle && pkill -RTMIN+11 i3blocks";
-          "XF86AudioLowerVolume" = "exec pactl set-sink-volume 0 -5% && pkill -RTMIN+11 i3blocks";
-          "XF86AudioRaiseVolume" = "exec pactl set-sink-volume 0 +5% && pkill -RTMIN+11 i3blocks";
+          "XF86AudioMute" = "exec ${volumeControl}/bin/volume-control mute";
+          "XF86AudioLowerVolume" = "exec ${volumeControl}/bin/volume-control down";
+          "XF86AudioRaiseVolume" = "exec ${volumeControl}/bin/volume-control up";
           "XF86AudioPlay" = "exec playerctl play-pause";
           "XF86AudioNext" = "exec playerctl next";
           "XF86AudioPrev" = "exec playerctl previous";
@@ -135,20 +292,24 @@ in
       # ARM
       (lib.mkIf (pkgs.stdenv.hostPlatform.system == "aarch64-linux") {
         output."*".scale = "1.3";
-        keybindings = lib.mkAfter {
-          "Mod4+less" =
-            ''exec sh -c 'grim -g \"$(slurp)\" - | tee ~/Pictures/screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png | wl-copy' '';
-          "XF86MonBrightnessUp" = "exec --no-startup-id brightnessctl set +5% && pkill -RTMIN+10 i3blocks";
-          "XF86MonBrightnessDown" = "exec --no-startup-id brightnessctl set 5%- && pkill -RTMIN+10 i3blocks";
-          "Shift+XF86MonBrightnessUp" =
-            "exec --no-startup-id brightnessctl set +1% && pkill -RTMIN+10 i3blocks";
-          "Shift+XF86MonBrightnessDown" =
-            "exec --no-startup-id brightnessctl set 1%- && pkill -RTMIN+10 i3blocks";
-          "XF86LaunchA" =
-            "exec --no-startup-id brightnessctl --device=kbd_backlight set 5%- && pkill -RTMIN+12 i3blocks";
-          "XF86Search" =
-            "exec --no-startup-id brightnessctl --device=kbd_backlight set +5% && pkill -RTMIN+12 i3blocks";
-        };
+        keybindings =
+          let
+            bl =
+              target: direction: step:
+              "exec ${backlightControl}/bin/backlight-control ${target} ${direction} ${toString step}";
+            brightness = bl "display";
+            keyboard = bl "keyboard";
+          in
+          lib.mkAfter {
+            "Mod4+less" =
+              ''exec sh -c 'grim -g \"$(slurp)\" - | tee ~/Pictures/screenshots/$(date +'%Y-%m-%d_%H-%M-%S').png | wl-copy' '';
+            "XF86MonBrightnessUp" = brightness "up" 5;
+            "XF86MonBrightnessDown" = brightness "down" 5;
+            "Shift+XF86MonBrightnessUp" = brightness "up" 1;
+            "Shift+XF86MonBrightnessDown" = brightness "down" 1;
+            "XF86LaunchA" = keyboard "down" 5;
+            "XF86Search" = keyboard "up" 5;
+          };
         bars = [
           {
             statusCommand = "i3blocks -c ${config.xdg.configHome}/i3blocks/top";

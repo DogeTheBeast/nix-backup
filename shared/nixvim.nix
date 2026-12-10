@@ -50,7 +50,15 @@ let
       hash = "sha256-bbIhh5A1135UVMdQxUVMEHlqf1tCSbDP8QYQGg/OMa0=";
     };
   };
-  kotlin-lsp = pkgs.callPackage ../flakes/kotlin-lsp.nix { };
+  pi-nvim = pkgs.vimUtils.buildVimPlugin {
+    name = "pi.nvim";
+    src = pkgs.fetchFromGitHub {
+      owner = "kurochenko";
+      repo = "pi.nvim";
+      rev = "b13e47d1d49d08c67c075556f46cb0d73625260f";
+      hash = "sha256-yiCLuKF+ATLHzDWkAbotWuAxIk4AbC61Yam8NUOhqOA=";
+    };
+  };
 in
 {
   programs.nixvim = {
@@ -215,17 +223,6 @@ in
           dartls = {
             enable = true;
           };
-          # kotlin_lsp = {
-          #   enable = true;
-          #   package = kotlin-lsp;
-          #   cmd = [
-          #     "${kotlin-lsp}/bin/kotlin-lsp"
-          #     "--stdio"
-          #   ];
-          #   filetypes = [
-          #     "kotlin"
-          #   ];
-          # };
         };
       };
 
@@ -254,8 +251,8 @@ in
       citruszest
       neominimap
       gutentags
-      pi
       vim-be-better
+      pi-nvim
     ];
 
     extraConfigLua = ''
@@ -267,29 +264,6 @@ in
       					auto_enable = true,
       				}
       				end
-
-      				require("pi").setup({
-      				binary = "~/.local/bin/pi", 
-      				provider = "ollama",
-      				model = "qwen3:8b",
-      				thinking = "off", -- be careful, thinking is time-consuming, it's not a great experience if you want simplicity
-      				system_prompt = "You are a helpful assistant.",
-      				append_system_prompt = "Always respond concisely.",
-      				context = {
-      					max_bytes = 24000,
-      					ask = {
-      						surrounding_lines = 80,
-      					},
-      					selection = {
-      						surrounding_lines = 40,
-      					},
-      					diagnostics = {
-      						enabled = false,
-      					},
-      				},
-      				skills = true,
-      				extensions = true,
-      			})
 
             vim.api.nvim_create_user_command("We", function()
               vim.cmd("noautocmd write")

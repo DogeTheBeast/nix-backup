@@ -61,6 +61,8 @@
     pkgs.jq
     # pkgs.hister
     pkgs.libnotify
+    pkgs.papirus-icon-theme
+    pkgs.chromium
   ];
 
   # Syncthing
