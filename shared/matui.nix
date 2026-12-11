@@ -8,6 +8,7 @@
 {
   programs.matui = {
     enable = true;
+    respect_notification_close_reason = true;
     theme = {
       timestamp = "#a39d8c";
       meta = "#656a60";

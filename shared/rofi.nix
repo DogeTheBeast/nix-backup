@@ -9,7 +9,7 @@
   programs.rofi = lib.mkMerge [
     {
       enable = true;
-      extraConfig = {
+      settings = {
         kb-row-down = "Control+j,Down";
         kb-row-up = "Control+k,Up";
         kb-element-next = "";
@@ -23,16 +23,16 @@
         show-icons = true;
         icon-theme = "Papirus";
         sidebar-mode = true;
+        terminal = "kitty";
       };
-      terminal = "kitty";
       plugins = [ pkgs.rofi-calc ];
       theme = ./theme-files/rofi/caelus/caelus.rasi;
     }
     (lib.mkIf (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
-      font = "JetBrains Mono 8";
+      settings.font = "JetBrains Mono 8";
     })
     (lib.mkIf (pkgs.stdenv.hostPlatform.system == "aarch64-linux") {
-      font = "JetBrains Mono 12";
+      settings.font = "JetBrains Mono 12";
     })
   ];
 }

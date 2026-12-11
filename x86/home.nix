@@ -21,7 +21,7 @@
     ../shared/librewolf.nix
     ../shared/matui.nix
     ../shared/nixvim.nix
-    ../shared/ollama.nix
+    # ../shared/ollama.nix
     ../shared/pi.nix
     ../shared/rofi.nix
     ../shared/ssh.nix
@@ -68,6 +68,7 @@
     pkgs.prismlauncher
     pkgsUnstable.lightcraft
     pkgs.proton-vpn-cli
+
   ];
 
   services.kdeconnect.enable = true;
@@ -102,7 +103,6 @@
 
   services.gpg-agent = {
     enable = true;
-    pinentry.package = pkgs.pinentry-gtk2;
   };
 
   home.stateVersion = "25.11";

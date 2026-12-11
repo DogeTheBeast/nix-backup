@@ -45,7 +45,6 @@ in
   security.polkit.enable = true;
 
   nixpkgs.config.permittedInsecurePackages = [
-    "immich-2.7.5"
     "olm-3.2.16"
   ];
 
@@ -60,15 +59,10 @@ in
     };
   };
 
-  # services.open-webui = {
-  #   enable = true;
-  #   host = "0.0.0.0";
-  #   environment = {
-  #     HOME = "/home/doge/";
-  #     OLLAMA_BASE_URL = "http://localhost:11434";
-  #     WEBUI_AUTH = "False";
-  #   };
-  # };
+  programs.pvpn = {
+    enable = true;
+    users = [ "doge" ];
+  };
 
   services.tailscale = {
     enable = true;
@@ -180,6 +174,7 @@ in
     extraGroups = [
       "wheel"
       "networkmanager"
+      "pvpn"
     ]; # Enable ‘sudo’ for the user.
     shell = pkgs.zsh;
     home = "/home/doge";
@@ -294,14 +289,14 @@ in
     };
   };
 
-  # Immich
-  services.immich = {
-    enable = true;
-    port = 2283;
-    host = "0.0.0.0";
-    openFirewall = true;
-    mediaLocation = "/mnt/WD/collection/Photos/";
-  };
+  # # Immich
+  # services.immich = {
+  #   enable = true;
+  #   port = 2283;
+  #   host = "0.0.0.0";
+  #   openFirewall = true;
+  #   mediaLocation = "/mnt/WD/collection/Photos/";
+  # };
 
   # NFS
   fileSystems."/mnt/WD" = {
