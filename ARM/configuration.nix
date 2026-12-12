@@ -26,6 +26,12 @@
     "flakes"
   ];
 
+  # PVPN
+  programs.pvpn = {
+    enable = true;
+    users = [ "doge" ];
+  };
+
   #TailScale
   services.tailscale = {
     enable = true;

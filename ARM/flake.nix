@@ -1,9 +1,9 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     apple-silicon-support = {
@@ -11,11 +11,11 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     stylix = {
-      url = "github:nix-community/stylix/release-26.05";
+      url = "github:nix-community/stylix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
+      url = "github:nix-community/nixvim/nixos-26.11";
       # inputs.nixpkgs.follows = "nixpkgs";
     };
     nur = {
@@ -58,6 +58,7 @@
           apple-silicon-support.nixosModules.apple-silicon-support
           stylix.nixosModules.stylix
           nur.modules.nixos.default
+          nur.repos.claymorwan.nixosModules.pvpn
           home-manager.nixosModules.home-manager
           {
             home-manager.users.doge.imports = [

@@ -103,7 +103,7 @@ let
           ;;
       esac
 
-      volume=$(pactl get-sink-volume @DEFAULT_SINK@ | grep -o -m1 '[0-9]\+%' | tail-1 | tr -d '%')
+      volume=$(pactl get-sink-volume @DEFAULT_SINK@ | grep -o -m1 '[0-9]\+%' | tail -1 | tr -d '%')
 
       if pactl get-sink-mute @DEFAULT_SINK@ | grep -q yes; then
         ${notifyLevel}/bin/notify-level volume "$volume" muted
