@@ -239,12 +239,24 @@ in
         enable = true;
         texlivePackage = pkgs.texliveFull;
         settings = {
-          # compiler_method = "xetex";
+          compiler_method = "latexmk";
           view_method = "zathura";
+          compiler_latexmk = {
+            build_dir = "build";
+            callback = 1;
+            continuous = 1;
+            executable = "latexmk";
+            options = [
+              "-pdf"
+              "-auxdir=build"
+              "-synctex=1"
+              "-interaction=nonstopmode"
+              "-file-line-error"
+            ];
+          };
         };
       };
       web-devicons.enable = true;
-
     };
 
     extraPlugins = [
