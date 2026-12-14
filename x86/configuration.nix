@@ -290,13 +290,13 @@ in
   };
 
   # # Immich
-  # services.immich = {
-  #   enable = true;
-  #   port = 2283;
-  #   host = "0.0.0.0";
-  #   openFirewall = true;
-  #   mediaLocation = "/mnt/WD/collection/Photos/";
-  # };
+  services.immich = {
+    enable = true;
+    port = 2283;
+    host = "0.0.0.0";
+    openFirewall = true;
+    mediaLocation = "/mnt/WD/collection/Photos/";
+  };
 
   # NFS
   fileSystems."/mnt/WD" = {
