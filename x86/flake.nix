@@ -56,6 +56,24 @@
         inherit system;
         modules = [
           ./configuration.nix
+          {
+            nixpkgs.config = {
+              allowUnfree = true;
+            };
+
+            nixpkgs.overlays = [
+              (final: prev: {
+                pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+                  (finalPython: prevPython: {
+                    pillow-jxl-plugin = prevPython.pillow-jxl-plugin.overridePythonAttrs {
+                      doCheck = false;
+                    };
+                  })
+                ];
+              })
+            ];
+          }
+
           stylix.nixosModules.stylix
           nur.modules.nixos.default
           pvpn-nur.nixosModules.pvpn
