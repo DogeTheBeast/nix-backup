@@ -59,6 +59,11 @@ in
     };
   };
 
+  # Keyd
+  services.keyd = {
+    enable = true;
+  };
+
   programs.pvpn = {
     enable = true;
     users = [ "doge" ];
@@ -302,6 +307,14 @@ in
   fileSystems."/mnt/WD" = {
     device = "100.120.67.80:/mnt/WD";
     fsType = "nfs";
+    options = [
+      "noauto"
+      "x-systemd.automount"
+      "_netdev"
+      "nofail"
+      "x-systemd.requires=tailscale-online.target"
+      "x-systemd.after=tailscale-online.target"
+    ];
   };
 
   # Sops
