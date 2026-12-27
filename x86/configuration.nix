@@ -59,10 +59,68 @@ in
     };
   };
 
+  services.firefox-syncserver = {
+    enable = true;
+    database.type = "postgresql";
+    secrets = builtins.toFile "sync-secrets" ''
+      SYNC_MASTER_SECRET=this-secret-is-actually-leaked-to-/nix/store
+    '';
+    singleNode = {
+      enable = true;
+      hostname = "localhost";
+      url = "http://localhost:5000";
+    };
+  };
+
   # Keyd
   services.keyd = {
     enable = true;
+    keyboards.default = {
+      ids = [ "*" ];
+      settings = {
+        main = {
+          capslock = "overload(control, esc)";
+        };
+        nav = {
+          h = "left";
+          j = "down";
+          k = "up";
+          l = "right";
+        };
+      };
+    };
   };
+
+  services.xremap = {
+    enable = true;
+    deviceName = "KabeDon NocFree_65U";
+    serviceMode = "user";
+    userName = "doge";
+    withWlroots = true;
+    debug = true;
+    config = {
+      keymap = [
+        {
+          name = "word deletion";
+          application = {
+            only = [ "librewolf" ];
+          };
+          remap = {
+            "C-w" = "C-backspace";
+          };
+        }
+      ];
+    };
+  };
+  # Enable uinput support
+  hardware.uinput.enable = true;
+
+  # Allow input group to access the virtual input device
+  services.udev.extraRules = ''
+    KERNEL=="uinput", GROUP="input", TAG+="uaccess", MODE="0660"
+  '';
+
+  boot.kernelModules = [ "uinput" ];
 
   programs.pvpn = {
     enable = true;
@@ -177,6 +235,8 @@ in
   users.users.doge = {
     isNormalUser = true;
     extraGroups = [
+      "input"
+      "uinput"
       "wheel"
       "networkmanager"
       "pvpn"

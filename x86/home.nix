@@ -29,6 +29,7 @@
     ../shared/sway.nix
     ../shared/thunderbird.nix
     ../shared/xdg.nix
+    # ../shared/xremap.nix
     ../shared/yazi.nix
     ../shared/zoxide.nix
     ../shared/zsh.nix

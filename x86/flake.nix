@@ -28,6 +28,7 @@
       url = "github:claymorwan/nurpkgs/chore/nix_update_actions";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    xremap-flake.url = "github:xremap/nix-flake";
   };
 
   outputs =
@@ -42,6 +43,7 @@
       nur,
       matui,
       pvpn-nur,
+      xremap-flake,
     }:
     let
       system = "x86_64-linux";
@@ -78,11 +80,13 @@
           nur.modules.nixos.default
           pvpn-nur.nixosModules.pvpn
           sops-nix.nixosModules.sops
+          xremap-flake.nixosModules.default
           home-manager.nixosModules.home-manager
           {
             home-manager.users.doge.imports = [
               nixvim.homeModules.nixvim
               matui.homeModules.default
+              # xremap-flake.homeManagerModules.default
               ./home.nix
             ];
             home-manager.useGlobalPkgs = true;
