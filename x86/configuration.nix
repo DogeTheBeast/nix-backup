@@ -79,13 +79,17 @@ in
       ids = [ "*" ];
       settings = {
         main = {
-          capslock = "overload(control, esc)";
+          capslock = "overload(nav, esc)";
         };
         nav = {
           h = "left";
           j = "down";
           k = "up";
           l = "right";
+          u = "home";
+          o = "end";
+          i = "pageup";
+          m = "pagedown";
         };
       };
     };
