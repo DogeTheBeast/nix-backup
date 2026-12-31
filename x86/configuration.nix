@@ -28,6 +28,11 @@ in
     enable = true;
   };
 
+  # Docker
+  virtualisation.docker = {
+    enable = true;
+  };
+
   services.xserver.videoDrivers = [ "nvidia" ];
 
   hardware.nvidia = {
@@ -244,6 +249,7 @@ in
       "wheel"
       "networkmanager"
       "pvpn"
+      "docker"
     ]; # Enable ‘sudo’ for the user.
     shell = pkgs.zsh;
     home = "/home/doge";
