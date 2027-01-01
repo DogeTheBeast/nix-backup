@@ -33,6 +33,12 @@ in
     enable = true;
   };
 
+  # loco-fxa
+  services.loco-fxa = {
+    enable = true;
+
+  };
+
   services.xserver.videoDrivers = [ "nvidia" ];
 
   hardware.nvidia = {

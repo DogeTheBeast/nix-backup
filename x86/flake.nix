@@ -29,6 +29,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     xremap-flake.url = "github:xremap/nix-flake";
+    loco-fxa.url = /home/doge/packages/loco-fxa/flake.nix;
   };
 
   outputs =
@@ -44,6 +45,7 @@
       matui,
       pvpn-nur,
       xremap-flake,
+      loco-fxa,
     }:
     let
       system = "x86_64-linux";
@@ -81,6 +83,7 @@
           pvpn-nur.nixosModules.pvpn
           sops-nix.nixosModules.sops
           xremap-flake.nixosModules.default
+          loco-fxa.nixosModules.default
           home-manager.nixosModules.home-manager
           {
             home-manager.users.doge.imports = [
