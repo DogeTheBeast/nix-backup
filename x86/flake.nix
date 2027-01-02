@@ -29,7 +29,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     xremap-flake.url = "github:xremap/nix-flake";
-    loco-fxa.url = /home/doge/packages/loco-fxa/flake.nix;
+    loco-fxa.url = "path:/home/doge/packages/loco-fxa/";
   };
 
   outputs =

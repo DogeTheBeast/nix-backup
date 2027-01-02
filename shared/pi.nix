@@ -78,6 +78,7 @@
         "wc *" = "allow";
         "rm -rf *" = "deny";
         "sudo *" = "ask";
+        "rg *" = "allow";
       };
 
       external_directory = "ask";

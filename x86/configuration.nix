@@ -36,7 +36,13 @@ in
   # loco-fxa
   services.loco-fxa = {
     enable = true;
-
+    host = "http://100.96.166.98:5160";
+    users = {
+      "test@gmail.com" = {
+        name = "test";
+        password = "password";
+      };
+    };
   };
 
   services.xserver.videoDrivers = [ "nvidia" ];
